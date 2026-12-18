@@ -17,7 +17,16 @@ def get_all_tasks(db= Depends(get_db)):
     return controller.get_task(db)
 
 # get one task
-@task_routes.get("/")
-def get_one_task(task_id: int, db = Depends()):
-    return controller.get_one_task(task_id)
+@task_routes.get("/one_task/{task_id}")
+def get_one_task(task_id: int, db = Depends(get_db)):
+    return controller.get_one_task(task_id, db)
 
+# update task
+@task_routes.put("/update_task/{task_id}")
+def update_task(body:TaskSchema, task_id: int, db = Depends(get_db)):
+    return controller.update_task(body, task_id, db)
+
+# delete task
+@task_routes.delete("/delete_task/{task_id}")
+def delete_task(task_id: int, db = Depends(get_db)):
+    return controller.delete_task(task_id, db)

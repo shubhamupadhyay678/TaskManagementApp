@@ -39,3 +39,37 @@ def get_one_task(task_id:int, db:Session):
         "data": one_task
     }
 
+# update task and manage
+def update_task(body:TaskSchema, task_id: int, db: Session):
+    one_task = db.query(TaskModel).get(task_id)
+    if not one_task: 
+            return HTTPException(404, detail="task id is Incorrect")
+    
+    one_task.title = body.title
+    one_task.decriptions = body.decriptions
+    one_task.is_completed = body.is_completed
+
+    db.add(one_task)
+    db.commit()
+    db.refresh(one_task)
+
+    return {
+            "status": "Task updated Successfully!",
+            "data": one_task
+        }
+
+# delete task and manage
+
+def delete_task(task_id: int, db: Session):
+    one_task = db.query(TaskModel).get(task_id)
+    if not one_task: 
+        return HTTPException(404, detail="task id is Incorrect")
+    
+    db.delete(one_task)
+    db.commit()
+    db.refresh(one_task)
+
+    return {
+            "status": "Task delete Successfully!",
+            "data": one_task
+        }
